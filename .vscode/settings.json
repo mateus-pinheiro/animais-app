@@ -1,0 +1,10 @@
+{
+  // CocoaPods refuses to run unless the locale is UTF-8. VS Code launches
+  // flutter (and therefore `pod`) with an empty LANG/LC_ALL, which makes
+  // Flutter report "CocoaPods not installed or not in valid state". Injecting
+  // a UTF-8 locale into the processes the Dart extension spawns fixes it.
+  "dart.env": {
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "en_US.UTF-8"
+  }
+}

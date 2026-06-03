@@ -1,0 +1,90 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../app/router/routes.dart';
+import '../../../core/di/injection.dart';
+import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_typography.dart';
+import '../../../core/widgets/member_avatar.dart';
+import '../../../core/widgets/stamp_button.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../profile/domain/profile_repository.dart';
+
+/// 3.9 — "Bem-vindo à manada". The invite has burned; you're officially in.
+class WelcomePage extends StatelessWidget {
+  const WelcomePage({
+    super.key,
+    required this.token,
+    required this.animalName,
+    required this.animalId,
+  });
+
+  final String token;
+  final String animalName;
+  final String animalId;
+
+  Future<void> _enter(BuildContext context) async {
+    // Persist the animal you came in as, then head to the bestiary.
+    await getIt<ProfileRepository>()
+        .updateAnimal(animalId: animalId, animalName: animalName);
+    if (context.mounted) context.go(Routes.bestiary);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppL10n l10n = context.l10n;
+    return Scaffold(
+      backgroundColor: AppColors.paper,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+          child: Column(
+            children: <Widget>[
+              const SizedBox(height: 16),
+              Transform.rotate(
+                angle: -2 * math.pi / 180,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: AppColors.vermelhao, width: 2),
+                  ),
+                  child: Text(
+                    l10n.welcomeTag,
+                    style: AppTypography.stamp(15, color: AppColors.vermelhao),
+                  ),
+                ),
+              ),
+              const Spacer(),
+              MemberAvatar(tint: AppColors.vermelhao, size: 128),
+              const SizedBox(height: 26),
+              Text(l10n.welcomeEnteredAs, style: AppTypography.kicker()),
+              const SizedBox(height: 8),
+              Text(
+                animalName.toUpperCase(),
+                textAlign: TextAlign.center,
+                style: AppTypography.display(46, color: AppColors.vermelhao),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                l10n.welcomeBody,
+                textAlign: TextAlign.center,
+                style: AppTypography.hanken(fontSize: 16, color: AppColors.inkMuted, height: 1.45),
+              ),
+              const Spacer(),
+              StampButton(
+                label: l10n.welcomeButton,
+                trailing: '🐾',
+                background: AppColors.tinta,
+                onPressed: () => _enter(context),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300">
+<g transform="translate(180 70) scale(0.85)"><path d="M -30 -18 L -44 -64 L -2 -30 Z" fill="#E11A6E"></path><path d="M 30 -18 L 44 -64 L 2 -30 Z" fill="#E11A6E"></path><ellipse cx="0" cy="6" rx="40" ry="38" fill="#E11A6E"></ellipse><circle cx="-14" cy="-2" r="5.5" fill="#F2E6CB"></circle><circle cx="14" cy="-2" r="5.5" fill="#F2E6CB"></circle><ellipse cx="0" cy="20" rx="11" ry="8" fill="#F2E6CB"></ellipse><circle cx="0" cy="17" r="3.5" fill="#E11A6E"></circle></g>
+<g fill="#221C15" font-family="Archivo" text-anchor="middle">
+<text x="180" y="170" font-size="62" font-weight="900" letter-spacing="-2">OS</text>
+<text x="180" y="228" font-size="62" font-weight="900" letter-spacing="-2">ANIMAIS</text>
+<text x="180" y="262" font-size="15" font-weight="700" letter-spacing="6">CLUBE DOS ANIMAIS</text>
+</g></svg>

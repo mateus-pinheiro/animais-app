@@ -1,0 +1,117 @@
+{
+  "@@locale": "pt",
+
+  "appName": "Clube dos Animais",
+  "clubName": "CLUBE DOS ANIMAIS",
+  "wordmarkShort": "OS ANIMAIS",
+
+  "navBestiary": "BESTIÁRIO",
+  "navInvites": "CONVITES",
+  "navYou": "VOCÊ",
+
+  "bestiaryTitle": "O Bestiário",
+  "bestiarySubtitle": "{count, plural, =1{1 animal solto · você é um deles} other{{count} animais soltos · você é um deles}}",
+  "@bestiarySubtitle": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "invitesPill": "{count, plural, =1{1 CONVITE} other{{count} CONVITES}}",
+  "@invitesPill": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "statusCardTitle": "Tá como hoje?",
+  "searchHint": "Buscar animal…",
+  "filterAll": "TODOS",
+  "memberPrefix": "membro",
+
+  "statusSheetTitle": "Tá como?",
+  "statusSheetSubtitle": "Seu estado animal aparece pra todo mundo no bestiário.",
+
+  "invitesTitle": "Convites",
+  "invitesRemaining": "CONVITES RESTANTES",
+  "invitesRemainingOne": "CONVITE RESTANTE",
+  "invitesUnlimited": "CONVITES ILIMITADOS",
+  "invitesBody": "Escolha bem. Todo animal que você traz pro clube leva seu nome junto.",
+  "invitesButton": "CONVIDAR UM ANIMAL",
+  "invitesFooter": "Só por convite. Não tem fila, não tem lista de espera.",
+  "inviteSheetTitle": "Manda o link",
+  "inviteSheetBody": "Esse animal entra com seu nome colado. Escolhe bem.",
+  "inviteSheetPreview": "Pré-visualizar o convite",
+
+  "youTitle": "Você",
+
+  "openingTag": "VOCÊ FOI CONVIDADO",
+  "openingHeadlineLine1": "Você é\num animal.",
+  "openingHeadlineLine2": "E isso aqui é um\nelogio.",
+  "openingBody": "Um bando fechado onde só entra quem é animal de verdade, no talento e na vergonha alheia. Não é pra qualquer um. E alguém aqui dentro acabou de reconhecer o bicho em você.",
+  "openingRecognized": "{inviter} te reconheceu como um dos nossos.",
+  "@openingRecognized": {
+    "placeholders": { "inviter": { "type": "String" } }
+  },
+  "openingLooseCount": "{count, plural, =1{Já tem 1 animal solto aqui dentro.} other{Já tem {count} animais soltos aqui dentro.}}",
+  "@openingLooseCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "openingButton": "QUERO VER MEU VEREDITO",
+  "openingFooter": "SÓ POR CONVITE, SÓ PRA QUEM É ANIMAL DE VERDADE.",
+
+  "verdictPulled": "{inviter} te puxou pra dentro.",
+  "@verdictPulled": {
+    "placeholders": { "inviter": { "type": "String" } }
+  },
+  "verdictTag": "VEREDITO",
+  "verdictHammer": "E ele bateu o martelo:",
+  "verdictLooseCount": "{count, plural, =1{Já tem 1 animal solto aqui dentro.} other{Já tem {count} animais soltos aqui dentro.}}",
+  "@verdictLooseCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "verdictAccept": "ACEITO O VEREDITO",
+  "verdictReject": "Não sou {animal}… quero escolher meu bicho",
+  "@verdictReject": {
+    "placeholders": { "animal": { "type": "String" } }
+  },
+  "verdictFooter": "CONVITE ÚNICO. QUANDO VOCÊ ENTRAR, ELE QUEIMA.",
+
+  "selectorTitle": "Discordou.\nEntão qual bicho você é?",
+  "selectorBody": "Bicho de verdade ou codinome — no clube vale tudo. A aposta do convidador fica guardada (pra zoar depois).",
+  "selectorInputHint": "Inventa um codinome…",
+  "selectorButton": "ESCOLHE UM BICHO",
+
+  "authTitle": "Confirma que você é um animal",
+  "authSubtitle": "Entrando como {animal}. Leva 1 toque — sem formulário, sem chatice.",
+  "@authSubtitle": {
+    "placeholders": { "animal": { "type": "String" } }
+  },
+  "authPhoneHint": "Seu telefone",
+  "authPhoneButton": "ENVIAR CÓDIGO",
+  "authOtpHint": "Código de verificação",
+  "authOtpButton": "ENTRAR",
+  "authOtpSent": "Mandamos um código pra {phone}.",
+  "@authOtpSent": {
+    "placeholders": { "phone": { "type": "String" } }
+  },
+  "authFooter": "O CONVITE SÓ QUEIMA QUANDO O CADASTRO COMPLETA.",
+
+  "welcomeTag": "BEM-VINDO À MANADA",
+  "welcomeEnteredAs": "VOCÊ ENTROU COMO",
+  "welcomeBody": "Esse convite virou cinzas — era só seu. Agora você é oficialmente um animal do clube.",
+  "welcomeButton": "ENTRAR NO BESTIÁRIO",
+
+  "nameDialogTitle": "Como te chamam?",
+  "nameDialogBody": "Seu nome de gente, pra galera saber quem é o bicho.",
+  "nameDialogHint": "Seu nome",
+  "nameDialogButton": "TÁ BOM, ENTRA AÍ",
+
+  "edgeFooter": "SÓ POR CONVITE · CLUBE DOS ANIMAIS",
+  "expiredTitle": "Convite virou pó",
+  "expiredBody": "Passou dos 7 dias e ninguém entrou. Pede um novo pra quem te chamou.",
+  "usedTitle": "Já foi devorado",
+  "usedBody": "Alguém já entrou por esse convite. Cada um vale uma entrada só.",
+  "memberTitle": "Você já tá\nna manada",
+  "memberBody": "Esse link é pra novato. Você já é um animal daqui.",
+  "memberButton": "IR PRO BESTIÁRIO",
+  "invalidTitle": "Esse convite\nnão existe",
+  "invalidBody": "Ele nunca existiu, ou veio quebrado. Confere com quem te mandou.",
+
+  "back": "VOLTAR",
+  "noResults": "Nenhum animal solto com esse nome."
+}
