@@ -1,6 +1,21 @@
 # animais
 
-A new Flutter project.
+Clube dos Animais — Flutter app.
+
+## Data source: mock vs API
+
+Repositories bind to in-memory mocks by default, so the app always runs offline.
+To point it at the local API instead:
+
+```bash
+flutter run --dart-define=USE_API=true
+```
+
+The toggle lives in `lib/core/di/injection.dart`; both impls satisfy the same
+interfaces. See `../api/README.md` for how to bring up the API (Postgres +
+migrations + seed), and `lib/core/network/api_config.dart` for per-platform base
+URLs (Android emulator uses `10.0.2.2`, iOS sim/web use `localhost`). Override
+with `--dart-define=API_BASE_URL=...`.
 
 ## Getting Started
 
