@@ -6,7 +6,7 @@ import '../../../core/di/injection.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
-import '../../../core/widgets/stamp_button.dart';
+import '../../../core/widgets/app_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../catalog/domain/animal.dart';
 import '../../catalog/domain/catalog_repository.dart';
@@ -74,7 +74,7 @@ class _SelectorPageState extends State<SelectorPage> {
     final AppL10n l10n = context.l10n;
     return FlowScaffold(
       showBack: true,
-      bottom: StampButton(
+      bottom: AppButton(
         label: l10n.selectorButton,
         enabled: _chosenName != null,
         onPressed: _submit,

@@ -4,7 +4,6 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/state_colors.dart';
 import '../../../../core/widgets/member_avatar.dart';
-import '../../../../core/widgets/paw_badge.dart';
 import '../../../../core/widgets/stamp_chip.dart';
 import '../../../catalog/domain/animal_state.dart';
 import '../../../member/domain/member.dart';
@@ -66,8 +65,6 @@ class MemberRow extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 12),
-          PawBadge(count: member.pawCount),
         ],
       ),
     );

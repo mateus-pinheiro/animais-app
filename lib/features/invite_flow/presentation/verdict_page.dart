@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -7,9 +5,10 @@ import '../../../app/router/routes.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/brand_emblem.dart';
 import '../../../core/widgets/mascot_icon.dart';
-import '../../../core/widgets/stamp_button.dart';
+import '../../../core/widgets/stamp_in.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../invite/domain/invite.dart';
 import 'widgets/flow_scaffold.dart';
@@ -43,9 +42,9 @@ class _Verdict extends StatelessWidget {
       footer: l10n.verdictFooter,
       bottom: Column(
         children: <Widget>[
-          StampButton(
+          AppButton(
             label: l10n.verdictAccept,
-            trailing: '🐾',
+            trailingPaw: true,
             onPressed: () => context.push(
               '${Routes.authFor(invite.token)}?animal=${Uri.encodeComponent(invite.betAnimalName)}&animalId=${invite.betAnimalId}',
             ),
@@ -82,7 +81,10 @@ class _Verdict extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
-          _verdictCard(context, l10n),
+          StampIn(
+            delay: const Duration(milliseconds: 220),
+            child: _verdictCard(context, l10n),
+          ),
           const SizedBox(height: 24),
           _avatarRow(),
           const SizedBox(height: 12),
@@ -96,9 +98,7 @@ class _Verdict extends StatelessWidget {
   }
 
   Widget _verdictCard(BuildContext context, AppL10n l10n) {
-    return Transform.rotate(
-      angle: -1.5 * math.pi / 180,
-      child: Container(
+    return Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
         decoration: BoxDecoration(
@@ -133,7 +133,6 @@ class _Verdict extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 

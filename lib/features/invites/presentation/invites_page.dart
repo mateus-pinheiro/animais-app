@@ -7,8 +7,7 @@ import '../../../core/di/injection.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
-import '../../../core/widgets/mascot_icon.dart';
-import '../../../core/widgets/stamp_button.dart';
+import '../../../core/widgets/app_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../invite/domain/invite_repository.dart';
 import 'cubit/invites_cubit.dart';
@@ -55,44 +54,43 @@ class _InvitesView extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
-                Text(l10n.invitesTitle, style: AppTypography.display(46)),
-                const Spacer(),
-                Center(
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(l10n.invitesTitle, style: AppTypography.display(46)),
+                ),
+                Expanded(
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: <Widget>[
-                      MascotIcon(tint: AppColors.rosaMaracuja, size: 88),
-                      const SizedBox(height: 24),
                       Text(
                         bigNumber,
                         style: AppTypography.archivo(
-                          fontSize: 96,
+                          fontSize: 110,
                           fontWeight: FontWeight.w900,
                           color: AppColors.vermelhao,
                         ),
                       ),
                       Text(caption, style: AppTypography.kicker()),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 24),
                       Text(
                         l10n.invitesBody,
                         textAlign: TextAlign.center,
                         style: AppTypography.hanken(fontSize: 16, height: 1.4),
                       ),
+                      const SizedBox(height: 36),
+                      AppButton(label: l10n.invitesButton, onPressed: () => _invite(context)),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.invitesFooter,
+                        textAlign: TextAlign.center,
+                        style: AppTypography.hanken(fontSize: 12, color: AppColors.inkMuted),
+                      ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 28),
-                StampButton(label: l10n.invitesButton, onPressed: () => _invite(context)),
-                const SizedBox(height: 12),
-                Center(
-                  child: Text(
-                    l10n.invitesFooter,
-                    textAlign: TextAlign.center,
-                    style: AppTypography.hanken(fontSize: 12, color: AppColors.inkMuted),
-                  ),
-                ),
-                const Spacer(),
               ],
             ),
           );
@@ -146,9 +144,9 @@ class _InviteSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 18),
-            StampButton(
+            AppButton(
               label: l10n.inviteSheetPreview,
-              background: AppColors.tinta,
+              variant: AppButtonVariant.dark,
               onPressed: () {
                 Navigator.of(context).pop();
                 parentContext.push(Routes.inviteFor('demo'));

@@ -9,7 +9,7 @@ import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/member_avatar.dart';
-import '../../../core/widgets/stamp_button.dart';
+import '../../../core/widgets/app_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../profile/domain/profile_repository.dart';
 
@@ -75,10 +75,10 @@ class WelcomePage extends StatelessWidget {
                 style: AppTypography.hanken(fontSize: 16, color: AppColors.inkMuted, height: 1.45),
               ),
               const Spacer(),
-              StampButton(
+              AppButton(
                 label: l10n.welcomeButton,
-                trailing: '🐾',
-                background: AppColors.tinta,
+                variant: AppButtonVariant.dark,
+                trailingPaw: true,
                 onPressed: () => _enter(context),
               ),
             ],

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 
-/// Shared chrome for the invite-flow screens: paper background, optional back
-/// link, scrollable body, and a pinned bottom area for actions + footer.
+/// Shared chrome for the invite-flow screens: paper background, an optional
+/// standard app-bar back arrow, a scrollable body, and a pinned bottom area for
+/// actions + footer.
 class FlowScaffold extends StatelessWidget {
   const FlowScaffold({
     super.key,
@@ -16,6 +16,8 @@ class FlowScaffold extends StatelessWidget {
   });
 
   final Widget child;
+
+  /// Shows the platform-default back arrow in a transparent app bar.
   final bool showBack;
 
   /// Pinned action area (e.g. the primary button).
@@ -28,25 +30,21 @@ class FlowScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.paper,
+      appBar: showBack
+          ? AppBar(
+              backgroundColor: AppColors.paper,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+              foregroundColor: AppColors.tinta,
+            )
+          : null,
       body: SafeArea(
+        top: !showBack,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              if (showBack)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton.icon(
-                    onPressed: () => Navigator.of(context).maybePop(),
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                    icon: const Icon(Icons.arrow_back, size: 16, color: AppColors.inkMuted),
-                    label: Text(
-                      '← ${context.l10n.back}',
-                      style: AppTypography.stamp(13, color: AppColors.inkMuted),
-                    ),
-                  ),
-                ),
               Expanded(
                 child: SingleChildScrollView(
                   child: child,

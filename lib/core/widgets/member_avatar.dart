@@ -1,36 +1,22 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
-import 'mascot_icon.dart';
+import '../theme/brand_assets.dart';
 
-/// A member's avatar: the shared mascot "stamped" in the member's tint inside
-/// a bordered squircle on paper.
+/// A member's avatar: the shared bicho "stamped" in the member's tint inside a
+/// bordered squircle. Backed by the pre-rendered brand avatar PNGs.
 class MemberAvatar extends StatelessWidget {
-  const MemberAvatar({
-    super.key,
-    required this.tint,
-    this.size = 56,
-    this.bordered = true,
-  });
+  const MemberAvatar({super.key, required this.tint, this.size = 56});
 
   final Color tint;
   final double size;
-  final bool bordered;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Image.asset(
+      BrandAssets.avatar(tint),
       width: size,
       height: size,
-      decoration: BoxDecoration(
-        color: AppColors.paper,
-        borderRadius: BorderRadius.circular(size * 0.26),
-        border: bordered
-            ? Border.all(color: AppColors.tinta, width: size * 0.035)
-            : null,
-      ),
-      alignment: Alignment.center,
-      child: MascotIcon(tint: tint, size: size * 0.68),
+      fit: BoxFit.contain,
     );
   }
 }

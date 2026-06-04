@@ -8,7 +8,7 @@ import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/brand_emblem.dart';
-import '../../../core/widgets/stamp_button.dart';
+import '../../../core/widgets/app_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/domain/auth_repository.dart';
 import 'widgets/flow_scaffold.dart';
@@ -93,7 +93,7 @@ class _AuthPageState extends State<AuthPage> {
     return FlowScaffold(
       showBack: true,
       footer: l10n.authFooter,
-      bottom: StampButton(
+      bottom: AppButton(
         label: onPhone ? l10n.authPhoneButton : l10n.authOtpButton,
         enabled: onPhone ? _phoneValid : _otpValid,
         onPressed: _busy ? null : (onPhone ? _sendCode : _verify),

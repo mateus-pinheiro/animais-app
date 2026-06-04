@@ -7,7 +7,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/brand_emblem.dart';
 import '../../../core/widgets/mascot_icon.dart';
-import '../../../core/widgets/stamp_button.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/wobble.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../invite/domain/invite.dart';
 import 'edge_state_page.dart';
@@ -45,16 +46,27 @@ class _Opening extends StatelessWidget {
     final AppL10n l10n = context.l10n;
     return FlowScaffold(
       footer: l10n.openingFooter,
-      bottom: StampButton(
-        label: l10n.openingButton,
-        trailing: '🐾',
-        onPressed: () => context.push(Routes.verdictFor(invite.token)),
+      bottom: Wobble(
+        rotationDegrees: 0,
+        scaleAmount: 0.03,
+        period: const Duration(milliseconds: 900),
+        child: AppButton(
+          label: l10n.openingButton,
+          variant: AppButtonVariant.dark,
+          trailingPaw: true,
+          onPressed: () => context.push(Routes.verdictFor(invite.token)),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           const SizedBox(height: 8),
-          const Center(child: BrandEmblem(size: 96, tilt: -3)),
+          const Center(
+            child: Wobble(
+              rotationDegrees: 2.5,
+              child: BrandEmblem(size: 96, tilt: -3),
+            ),
+          ),
           const SizedBox(height: 28),
           Text(l10n.openingTag, style: AppTypography.kicker(color: AppColors.inkMuted)),
           const SizedBox(height: 10),

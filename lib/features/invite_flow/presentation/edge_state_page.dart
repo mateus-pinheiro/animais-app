@@ -7,7 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/brand_emblem.dart';
 import '../../../core/widgets/mascot_icon.dart';
-import '../../../core/widgets/stamp_button.dart';
+import '../../../core/widgets/app_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../invite/domain/invite.dart';
 
@@ -52,9 +52,9 @@ class EdgeStatePage extends StatelessWidget {
               ),
               const Spacer(),
               if (isMember)
-                StampButton(
+                AppButton(
                   label: l10n.memberButton,
-                  background: AppColors.verdeMato,
+                  variant: AppButtonVariant.success,
                   onPressed: () => context.go(Routes.bestiary),
                 )
               else

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/l10n_extension.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../core/widgets/stamp_button.dart';
+import '../../../../core/widgets/app_button.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// Blocking dialog shown on the first arrival at the home: the club needs your
@@ -94,8 +94,9 @@ class _NameDialogState extends State<_NameDialog> {
                 ),
               ),
               const SizedBox(height: 18),
-              StampButton(
+              AppButton(
                 label: l10n.nameDialogButton,
+                variant: AppButtonVariant.dark,
                 enabled: _valid,
                 onPressed: _submit,
               ),
