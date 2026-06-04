@@ -8,8 +8,8 @@ import '../../../core/di/injection.dart';
 import '../../../core/l10n/l10n_extension.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
-import '../../../core/widgets/member_avatar.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/trofeu_animal_3d.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../profile/domain/profile_repository.dart';
 
@@ -59,7 +59,7 @@ class WelcomePage extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              MemberAvatar(tint: AppColors.vermelhao, size: 128),
+              TrofeuAnimal3D(size: 300),
               const SizedBox(height: 26),
               Text(l10n.welcomeEnteredAs, style: AppTypography.kicker()),
               const SizedBox(height: 8),

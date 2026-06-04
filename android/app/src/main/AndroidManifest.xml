@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- model_viewer_plus serves the .glb over a localhost server; without
+         INTERNET access the 3D model won't render on Android. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="OsAnimais"
         android:name="${applicationName}"
