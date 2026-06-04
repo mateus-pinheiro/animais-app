@@ -5,11 +5,14 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router/routes.dart';
 import '../../../core/di/injection.dart';
 import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/share/selo_share.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/state_colors.dart';
+import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/member_avatar.dart';
 import '../../../core/widgets/stamp_chip.dart';
+import '../../../core/widgets/trofeu_3d_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../bestiary/presentation/widgets/status_sheet.dart';
 import '../../catalog/domain/catalog_repository.dart';
@@ -88,6 +91,26 @@ class _ProfileView extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
+                AppButton(
+                  label: 'Ver meu 3D',
+                  variant: AppButtonVariant.dark,
+                  onPressed: () => showTrofeu3D(
+                    context,
+                    color: Color(me.avatarColorValue),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                AppButton(
+                  label: 'Compartilhar selo',
+                  variant: AppButtonVariant.secondary,
+                  onPressed: () => shareSeloMembro(
+                    context,
+                    animalName: me.animalName,
+                    memberNumber: me.memberNumber,
+                    tint: Color(me.avatarColorValue),
+                  ),
+                ),
+                const SizedBox(height: 8),
                 Center(
                   child: TextButton(
                     onPressed: () => context.push(Routes.flows),

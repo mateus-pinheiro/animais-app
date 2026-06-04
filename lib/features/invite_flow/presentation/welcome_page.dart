@@ -6,11 +6,13 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router/routes.dart';
 import '../../../core/di/injection.dart';
 import '../../../core/l10n/l10n_extension.dart';
+import '../../../core/share/selo_share.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/trofeu_animal_3d.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../member/domain/member.dart';
 import '../../profile/domain/profile_repository.dart';
 
 /// 3.9 — "Bem-vindo à manada". The invite has burned; you're officially in.
@@ -25,6 +27,18 @@ class WelcomePage extends StatelessWidget {
   final String token;
   final String animalName;
   final String animalId;
+
+  Future<void> _share(BuildContext context) async {
+    // Pull the member to get the sequential number + tint for the seal.
+    final Member me = await getIt<ProfileRepository>().getCurrentMember();
+    if (!context.mounted) return;
+    await shareSeloMembro(
+      context,
+      animalName: animalName,
+      memberNumber: me.memberNumber,
+      tint: Color(me.avatarColorValue),
+    );
+  }
 
   Future<void> _enter(BuildContext context) async {
     // Persist the animal you came in as, then head to the bestiary.
@@ -75,6 +89,12 @@ class WelcomePage extends StatelessWidget {
                 style: AppTypography.hanken(fontSize: 16, color: AppColors.inkMuted, height: 1.45),
               ),
               const Spacer(),
+              AppButton(
+                label: 'Compartilhar selo',
+                variant: AppButtonVariant.secondary,
+                onPressed: () => _share(context),
+              ),
+              const SizedBox(height: 12),
               AppButton(
                 label: l10n.welcomeButton,
                 variant: AppButtonVariant.dark,

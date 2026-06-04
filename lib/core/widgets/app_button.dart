@@ -95,17 +95,22 @@ class AppButton extends StatelessWidget {
       ),
     );
 
-    return SizedBox(
-      width: expand ? double.infinity : null,
-      child: Material(
-        color: effectiveBg,
-        borderRadius: BorderRadius.circular(_radius),
-        shape: effectiveSide != null && effectiveSide != BorderSide.none
+    // Material rejects borderRadius + shape together; when we need a border we
+    // express the radius through the shape instead.
+    final ShapeBorder? shape =
+        effectiveSide != null && effectiveSide != BorderSide.none
             ? RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(_radius),
                 side: effectiveSide,
               )
-            : null,
+            : null;
+
+    return SizedBox(
+      width: expand ? double.infinity : null,
+      child: Material(
+        color: effectiveBg,
+        borderRadius: shape == null ? BorderRadius.circular(_radius) : null,
+        shape: shape,
         child: InkWell(
           onTap: active ? onPressed : null,
           borderRadius: BorderRadius.circular(_radius),
